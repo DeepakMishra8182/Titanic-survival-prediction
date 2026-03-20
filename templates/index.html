@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Titanic Survival Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>🚢 Titanic Survival Predictor</h1>
+        <p>Fill details carefully</p>
+
+        <form action="/predict" method="post">
+
+            <!-- Pclass -->
+            <div class="input-group">
+                <label>Pclass (1 = Rich, 3 = Poor)</label>
+                <input type="number" name="Pclass" min="1" max="3" placeholder="1 to 3" required>
+            </div>
+
+            <!-- Sex -->
+            <div class="input-group">
+                <label>Sex</label>
+                <select name="Sex">
+                    <option value="0">Male</option>
+                    <option value="1">Female</option>
+                </select>
+            </div>
+
+            <!-- Age -->
+            <div class="input-group">
+                <label>Age</label>
+                <input type="number" name="Age" min="0" max="100" step="any" placeholder="e.g. 25" required>
+            </div>
+
+            <!-- SibSp -->
+            <div class="input-group">
+                <label>Siblings/Spouse</label>
+                <input type="number" name="SibSp" min="0" max="10" placeholder="0 = Alone, 1 = with spouse/sibling">
+            </div>
+
+            <!-- Parch -->
+            <div class="input-group">
+                <label>Parents/Children</label>
+                <input type="number" name="Parch" min="0" max="10" placeholder="0 = Alone, 1 = with parent/child">
+            </div>
+
+            <!-- Fare -->
+            <div class="input-group">
+                <label>Fare</label>
+                <input type="number" name="Fare" min="0" step="any" placeholder="Ticket price" required>
+            </div>
+
+            <!-- Embarked -->
+            <div class="input-group">
+                <label>Boarding Port</label>
+                <select name="Embarked">
+                    <option value="S">Southampton</option>
+                    <option value="C">Cherbourg</option>
+                    <option value="Q">Queenstown</option>
+                </select>
+            </div>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">
+                <h2>{{ prediction_text }}</h2>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>
